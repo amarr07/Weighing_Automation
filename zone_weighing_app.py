@@ -107,7 +107,7 @@ if st.session_state.df is not None:
             # Check if we need zone-specific targets
             if st.session_state.zone_column:
                 zones = st.session_state.df[st.session_state.zone_column].unique().tolist()
-                st.info(f"💡 **Zone-wise weighting enabled!** Configure targets for all zones: {', '.join(zones)}")
+                st.info(f"💡 **Zone-wise weighting enabled!** Configure targets for all zones: {', '.join(map(str, zones))}")
             
             # Initialize step_targets structure
             if st.session_state.zone_column:
@@ -160,7 +160,7 @@ if st.session_state.df is not None:
                                 
                                 if input_method == "Manual":
                                     for val in unique_vals:
-                                        default = float(current_dist.get(val, 0) * 100) if len(current_dist) > 0 else 0
+                                        default = float(current_dist.get(val, 0) * 100) if len(current_dist) > 0 else 0.0
                                         pct = st.number_input(
                                             f"{val}",
                                             min_value=0.0,
